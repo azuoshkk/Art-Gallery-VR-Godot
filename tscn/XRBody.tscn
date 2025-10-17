@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://dmrp6f4thsd5i"]
+
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="1_jjbt1"]
+[ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="2_vknqs"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="3_e1id1"]
+[ext_resource type="PackedScene" uid="uid://b4ysuy43poobf" path="res://addons/godot-xr-tools/functions/function_pickup.tscn" id="3_ti24t"]
+[ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="4_c5ke0"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="5_cg2ld"]
+
+[node name="XROrigin3D" type="XROrigin3D"]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+
+[node name="leftHand" type="XRController3D" parent="."]
+tracker = &"left_hand"
+
+[node name="LeftHand" parent="leftHand" instance=ExtResource("1_jjbt1")]
+
+[node name="MovementTurn" parent="leftHand" instance=ExtResource("2_vknqs")]
+
+[node name="FunctionPickup" parent="leftHand" instance=ExtResource("3_ti24t")]
+
+[node name="rightHand" type="XRController3D" parent="."]
+tracker = &"right_hand"
+
+[node name="RightHand" parent="rightHand" instance=ExtResource("3_e1id1")]
+
+[node name="MovementDirect" parent="rightHand" instance=ExtResource("4_c5ke0")]
+
+[node name="FunctionPickup" parent="rightHand" instance=ExtResource("3_ti24t")]
+
+[node name="PlayerBody" parent="." instance=ExtResource("5_cg2ld")]

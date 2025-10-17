@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://uupv7gehnvdu"]
+
+[ext_resource type="PackedScene" uid="uid://c8l60rnugru40" path="res://addons/godot-xr-tools/objects/pickable.tscn" id="1_aqnkx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3p8uj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hp3tr"]
+albedo_color = Color(0.05490196, 1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ukkh4"]
+material = SubResource("StandardMaterial3D_hp3tr")
+
+[node name="PickableObject" instance=ExtResource("1_aqnkx")]
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+shape = SubResource("BoxShape3D_3p8uj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="1"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+mesh = SubResource("BoxMesh_ukkh4")
